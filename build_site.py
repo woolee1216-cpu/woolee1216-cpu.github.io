@@ -305,68 +305,322 @@ def business_schema(cfg: dict) -> dict:
 
 # ---------------------------------------------------------------- HTML 조각
 CSS = """
-:root{--bg:#141414;--bg2:#1b1b1b;--card:#222;--ink:#f0f0f0;--muted:#a9a9a9;--line:#333;--accent:#e2571e;--dark:#0d0d0d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='48' viewBox='0 0 80 48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M4 4 L20 24 L4 44'/%3E%3Cpath d='M44 4 L60 24 L44 44'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65}
-a{color:inherit}img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-header.top{background:var(--dark);color:#fff}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-header.top a{text-decoration:none;font-weight:700}
-header.top nav a{font-weight:500;margin-left:16px;opacity:.85;font-size:15px}
-@media(max-width:600px){header.top .wrap{flex-direction:column;align-items:flex-start;justify-content:center;height:auto;padding-top:10px;padding-bottom:8px}header.top nav a{margin:0 12px 0 0;font-size:14px}}
-.hero{background:var(--dark) center/cover no-repeat;color:#fff;padding:96px 0 104px;text-shadow:0 2px 8px #000a}
-.hero h1{font-size:clamp(28px,6vw,44px);margin:0 0 10px;line-height:1.25}
-.hero p{margin:0 0 24px;opacity:.85;font-size:17px}
-.btn{display:inline-block;padding:12px 20px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;margin:4px 6px 4px 0}
-.btn.ghost{background:transparent;border:1px solid #fff6}
-.calls{margin:16px 0 4px}
-section{padding:56px 0}section:nth-of-type(even){background:linear-gradient(#1b1b1bee,#1b1b1bee)}
-h2{font-size:26px;margin:0 0 22px;padding-left:14px;border-left:5px solid var(--accent);line-height:1.2}
-header.top{border-bottom:3px solid var(--accent)}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:20px}
-.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted)}
-.posts{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.posts a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;transition:transform .15s,border-color .15s}
-.posts a:hover{transform:translateY(-3px);border-color:var(--accent)}
-.posts img{aspect-ratio:4/5;object-fit:cover;width:100%}
-.posts span{display:block;padding:8px 10px;font-size:14px;line-height:1.4;height:3.6em;overflow:hidden}
-.info dt{font-weight:700;margin-top:12px}.info dd{margin:2px 0 0}
-.map{width:100%;height:320px;border:0;border-radius:12px}
-footer{background:var(--dark);border-top:3px solid var(--accent);color:#bbb;padding:28px 0;font-size:14px}footer a{margin-right:14px}
-article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:24px 0}
-article img{border-radius:8px;margin:0 auto 16px}
-article .body{white-space:pre-line}.tags{color:var(--muted);font-size:14px}
-.muted{color:var(--muted)}
-.blog a{display:block;text-decoration:none}.blog a:hover .card{border-color:var(--accent)}
-.blog small{color:var(--accent);font-weight:700}.blog h3{font-size:16px;line-height:1.45}
-.blog p{font-size:14px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.ig{max-width:935px;margin:0 auto}
-.ig-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-.ig-av{flex:none;width:68px;height:68px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
-.ig-av span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:var(--dark);border:3px solid var(--bg);font-weight:800;font-size:20px;color:#fff}
-.ig-name{font-weight:700;font-size:17px}.ig-sub{color:var(--muted);font-size:14px}
-.ig-follow{margin-left:auto;background:#0095f6;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 18px;border-radius:8px;white-space:nowrap}
-.ig-tab{border-top:1px solid var(--line);text-align:center;font-size:13px;font-weight:700;letter-spacing:1px;padding:12px 0 10px}
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+:root{--bg:#0c0e0f;--s1:#15181a;--s2:#1d2124;--line:#2c3236;--ink:#f4f2ee;--ink2:#bdb7ad;--acc:#ff6a2a;--acc-d:#ff8752;--on-acc:#111111;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:#3a4146 var(--bg);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;caret-color:var(--acc);-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:var(--on-acc)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.025em}
+h1,h2{font-weight:800;line-height:1.12}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:1.15em;height:1.15em;flex:none}
+header.top{position:sticky;top:0;z-index:40;background:rgba(12,14,15,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:22px;min-height:76px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font-weight:900;font-size:23px;letter-spacing:-.035em}
+.logo small{font-size:11px;font-weight:600;letter-spacing:.26em;color:var(--ink2);margin-top:6px}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 13px;border-radius:999px;color:var(--ink2);transition:color .2s,background .2s}
+nav.main a:hover{color:var(--ink);background:var(--s2)}
+.callpill{display:inline-flex;align-items:center;gap:9px;min-height:50px;background:var(--acc);color:var(--on-acc);text-decoration:none;font-weight:800;font-size:18px;padding:12px 22px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .2s,transform .2s var(--ease)}
+.callpill:hover{background:var(--acc-d)}
+.callpill:active{transform:scale(.97)}
+@media(max-width:900px){
+ header.top .wrap{flex-wrap:wrap;gap:0 12px;padding-top:10px;padding-bottom:0;min-height:0}
+ .logo b{font-size:20px}.logo small{font-size:11px;letter-spacing:.18em}
+ .callpill.top{margin-left:auto;min-height:44px;font-size:16px;padding:9px 15px}
+ nav.main{order:3;width:100%;margin:6px 0 0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+ nav.main a{font-size:15px;padding:10px 12px 12px}
+ nav.main a:first-child{padding-left:0}
+}
+@media(max-width:380px){.callpill.top .num{display:none}}
+.hero{position:relative;min-height:min(86vh,780px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.strip{position:absolute;inset:0;display:flex;gap:3px}
+.strip img{flex:1;min-width:0;height:100%;object-fit:cover;filter:saturate(.95)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,15,.96) 0%,rgba(12,14,15,.86) 38%,rgba(12,14,15,.45) 72%,rgba(12,14,15,.3) 100%),linear-gradient(180deg,rgba(12,14,15,.55) 0%,rgba(12,14,15,0) 30%,rgba(12,14,15,.6) 80%,var(--bg) 100%)}
+@media(max-width:700px){.hero:after{background:linear-gradient(180deg,rgba(12,14,15,.4) 0%,rgba(12,14,15,.82) 18%,rgba(12,14,15,.97) 36%,var(--bg) 100%)}}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:140px;padding-bottom:56px}
+.hero h1{font-size:clamp(44px,7vw,96px);margin:0 0 18px;font-weight:900;letter-spacing:-.045em;line-height:1.02;max-width:12em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:20px;color:#e2ddd4;margin:0 0 30px;max-width:34em}
+.lede b{color:var(--ink)}
+.find{display:flex;max-width:720px;background:var(--ink);border-radius:999px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.find input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:19px;font-weight:500;padding:12px 20px;color:#111;border-radius:999px;-webkit-appearance:none}
+.find input::placeholder{color:#5f5a52}
+.find input:focus{outline:none}
+.find:focus-within{outline:3px solid var(--acc);outline-offset:3px}
+.find button{border:0;background:#111;color:var(--ink);font:inherit;font-weight:800;font-size:18px;padding:0 24px;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:54px;border-radius:999px;transition:background .2s}
+.find button:hover{background:#2a2a2a}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipset{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:start;margin-top:22px;max-width:980px}
+.chip-label{font-size:15px;font-weight:700;color:var(--ink2);margin:0;padding-top:11px}
+.chip{border:1px solid rgba(244,242,238,.28);background:rgba(12,14,15,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:10px 16px;border-radius:999px;cursor:pointer;color:var(--ink);min-height:44px;transition:background .2s,border-color .2s,color .2s}
+.chip em{font-style:normal;font-weight:500;color:var(--ink2);margin-left:6px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.chip[aria-pressed=true] em{color:var(--on-acc)}
+section{padding:88px 0}
+section.alt{background:var(--s1)}
+section h2{font-size:clamp(32px,3.8vw,52px);margin:0 0 12px;font-weight:900;letter-spacing:-.04em}
+.sec-sub{color:var(--ink2);margin:0 0 34px;max-width:42em}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:30px}
+.sec-top .sec-sub{margin:0}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin-bottom:26px}
+.tl-head h2{margin:0}
+.tl-head output{font-size:16px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+ol.tracks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+@media(max-width:1000px){ol.tracks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){ol.tracks{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+.tracks li{animation:settle .6s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes settle{from{transform:translateY(12px)}to{transform:none}}
+.tracks a{display:block;text-decoration:none}
+.tracks .ph{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:var(--s2)}
+.tracks img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.tracks a:hover img{transform:scale(1.045)}
+.tracks .kind{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(12,14,15,.78);color:var(--ink);font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
+.tracks b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:17px;line-height:1.45;margin-top:12px}
+.tracks a:hover b{text-decoration:underline}
+.tracks small{display:block;font-size:14px;color:var(--ink2);margin-top:3px;font-variant-numeric:tabular-nums}
+.tracks .empty{grid-column:1/-1;padding:30px 0;color:var(--ink2);animation:none}
+.tl-more{display:inline-flex;align-items:center;gap:8px;margin-top:34px;font-weight:800;font-size:18px;color:var(--acc);text-decoration:none}
+.tl-more:hover{text-decoration:underline}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.svc-col{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:34px 36px}
+.svc-col h3{font-size:28px;font-weight:900;margin:0 0 6px;letter-spacing:-.035em}
+.svc-col h3+p{margin:0 0 10px;color:var(--ink2);font-size:16px}
+.svc-col ul{list-style:none;margin:0;padding:0}
+.svc-col li{padding:16px 0;border-top:1px solid var(--line)}
+.svc-col li b{display:block;font-size:19px}
+.svc-col li p{margin:3px 0 0;color:var(--ink2);font-size:16px;line-height:1.6}
+.svc-col.main{background:linear-gradient(160deg,#2a1a12 0%,var(--s1) 55%);border-color:#4a2c1c}
+@media(max-width:800px){.svc{grid-template-columns:1fr}.svc-col{padding:26px 22px}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:12px 22px;border:1px solid var(--line);background:var(--s2);color:var(--ink);text-decoration:none;font:inherit;font-weight:700;font-size:17px;line-height:1.2;border-radius:999px;margin:4px 8px 4px 0;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--ink);background:#262b2f}
+.btn.red{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.red:hover{background:var(--acc-d)}
+.navbtns{margin-top:24px}
+.reels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.reels{grid-template-columns:repeat(4,1fr)}}
-.reels a{position:relative;display:block;aspect-ratio:9/16;background:#000;overflow:hidden}
-.reels img{width:100%;height:100%;object-fit:cover;transition:opacity .15s}.reels a:hover img{opacity:.8}
-.reels span{position:absolute;left:8px;bottom:6px;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 4px #000}
-.reel-modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column;gap:10px}
-.reel-modal.on{display:flex}.reel-modal iframe{width:min(400px,94vw);height:min(720px,80vh);border:0;border-radius:12px;background:#fff}
-.reel-modal button{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:36px;cursor:pointer}
-.reel-modal a{color:#fff;font-size:14px}
-.reels.full{grid-template-columns:repeat(2,1fr);gap:18px 12px}
-@media(min-width:700px){.reels.full{grid-template-columns:repeat(4,1fr)}}
-.reels .rc h3{font-size:15px;line-height:1.4;margin:8px 0 4px}
-.reels .rc p{font-size:13px;line-height:1.5;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.reels .rc time{font-size:12px;color:var(--muted)}
-.guide-list a{display:block;text-decoration:none}.guide-list a:hover .card{border-color:var(--accent)}
-.answer{background:var(--card);border-left:5px solid var(--accent);border-radius:8px;padding:16px 18px;font-size:17px}
-.guide h2{font-size:21px;margin-top:34px}.guide li{margin:6px 0}.guide .faq dt{font-weight:700;margin-top:16px}.guide .faq dd{margin:4px 0 0}
-.navbtns{margin-top:20px}.navbtns .btn{background:#03c75a}.navbtns .btn.google{background:#1a73e8}.navbtns .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(min-width:1000px){.reels.home{grid-template-columns:repeat(6,1fr)}}
+.reels a{position:relative;display:block;aspect-ratio:9/16;background:var(--s2);overflow:hidden;border-radius:14px}
+.reels img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.reels a:hover img{transform:scale(1.045)}
+.reels .play{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:rgba(12,14,15,.78);color:var(--ink);font-size:14px;font-weight:700;padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums}
+.reels.full{gap:28px 16px}
+.rc h3{font-size:16px;line-height:1.45;margin:12px 0 4px;font-weight:700;letter-spacing:-.01em}
+.rc p{font-size:14px;line-height:1.55;color:var(--ink2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rc time{font-size:13px;color:var(--ink2)}
+.reel-modal{position:fixed;inset:0;z-index:60;background:rgba(5,6,7,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
+.reel-modal.on{display:flex}
+.reel-modal iframe{width:min(400px,94vw);height:min(720px,78vh);border:0;border-radius:16px;background:#fff}
+.reel-modal button{position:absolute;top:16px;right:16px;background:var(--ink);color:#111;border:0;font:inherit;font-weight:800;font-size:17px;padding:10px 20px;border-radius:999px;cursor:pointer}
+.reel-modal a{color:var(--ink);font-size:16px;font-weight:700}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.notes a{display:block;padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:var(--s1);text-decoration:none;transition:border-color .2s,background .2s}
+.notes h3{font-size:20px;margin:0 0 8px;line-height:1.4}
+.notes p{margin:0;color:var(--ink2);font-size:16px;line-height:1.6}
+.notes a:hover{border-color:var(--ink2);background:var(--s2)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--s1)}
+.info{margin:0;padding:34px 36px}
+.info dt{font-weight:800;font-size:15px;color:var(--ink2);margin-top:22px}
+.info dt:first-child{margin-top:0}
+.info dd{margin:4px 0 0;font-size:19px}
+.info dd a{font-weight:800;font-variant-numeric:tabular-nums}
+.map{width:100%;height:100%;min-height:380px;border:0;display:block;filter:grayscale(.3) contrast(.95)}
+@media(max-width:800px){.contact{grid-template-columns:1fr}.info{padding:26px 22px}}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:15px}
+footer .wrap{padding:40px 24px 48px}
+footer .fname{font-weight:900;font-size:22px;color:var(--ink);margin:0 0 8px;letter-spacing:-.03em}
+footer a{color:var(--ink);margin-right:16px;line-height:2.2}
+footer p{margin:6px 0}
+.page{padding:56px 24px 90px}
+.page h1{font-size:clamp(34px,4.6vw,56px);margin:0 0 12px;font-weight:900;letter-spacing:-.04em}
+.page .find{margin-bottom:6px}
+.page .chip{background:var(--s1)}
+.more-btn{margin-top:30px}
+article{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:34px;margin:24px 0;max-width:860px}
+article img{margin:0 auto 20px;border-radius:14px}
+article .body{white-space:pre-line}
+.tags{color:var(--ink2);font-size:15px}
+.muted{color:var(--ink2)}
+.answer{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:18px}
+.guide h2{font-size:28px;margin-top:42px}
+.guide li{margin:6px 0}
+.guide .faq dt{font-weight:800;margin-top:16px}
+.guide .faq dd{margin:4px 0 0}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media(max-width:700px){
+ .hero{min-height:0}
+ .hero .wrap{padding-top:230px;padding-bottom:36px}
+ .strip img:nth-child(n+4){display:none}
+ .lede{font-size:18px}
+ .chipset{grid-template-columns:1fr;gap:8px}
+ .chip-label{padding-top:6px}
+ .find input{font-size:17px;padding:10px 14px}
+ .find button{padding:0 16px;min-height:50px}
+ section{padding:64px 0}
+ .wrap{padding:0 18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 """
+
+PHONE_SVG = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.7 3.6h2.6l1.4 4.1-1.9 1.5a12.5 12.5 0 0 0 6 6l1.5-1.9 4.1 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.7 5.8a2 2 0 0 1 2-2.2z" '
+             'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>')
+SEARCH_SVG = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>'
+              '<path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>')
+ARROW_SVG = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" '
+             'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+PLAY_SVG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>'
+
+FONT_LINKS = ('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'
+              '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">')
+
+# 작업사례 검색: 차종·작업 버튼 (글자에 이 말이 있으면 그 버튼으로 찾아짐)
+CARS = [("PV5", r"pv\s?5|피브이"), ("타스만", r"타스만|tasman"), ("랭글러", r"랭글러|wrangler|루비콘"),
+        ("글래디에이터", r"글래디에이터|gladiator"), ("무쏘", r"무쏘|musso"), ("렉스턴", r"렉스턴|rexton"),
+        ("콜로라도", r"콜로라도"), ("카니발", r"카니발"), ("싼타페", r"싼타페|산타페"),
+        ("수입차", r"포르쉐|벤츠|bmw|아우디|페라리|마이바흐|g바겐|머스탱|카마로|f150|포드|에스컬레이드|레인지로버|디스커버리")]
+JOBS = [("리프트업", r"리프트\s?업|빅풋|바디업|인치업|스프링"), ("오프로드 타이어", r"오프로드|올터레인|머드|ko2|ko3|레이다|at2|(?<![a-z])[am]/?t(?![a-z])|(?<![a-z])rt(?![a-z])"),
+        ("오버휀다·구조변경", r"오버\s?휀다|오버\s?펜더|구조\s?변경"), ("하체 정비", r"하체|쇼바|어퍼암|로워암|타이로드|레트럴"),
+        ("얼라인먼트", r"얼라인|얼라이"), ("타이어 교체", r"타이어\s?교체|타이어\s?장착|피렐리|미쉐린|한국타이어|금호|넥센|콘티|사일룬"),
+        ("엔진오일", r"엔진\s?오일|오일\s?교환")]
+
+
+def tag_text(text: str) -> tuple[list[str], list[str]]:
+    t = (text or "").lower()
+    return ([n for n, p in CARS if re.search(p, t)], [n for n, p in JOBS if re.search(p, t)])
+
+
+def search_items(cfg: dict, posts: list[dict], blogs: list[dict], reels: list[dict]) -> list[dict]:
+    """작업사례 검색에 쓰는 목록 = 제목 있는 릴스 + 작업사례(블로그·인스타 게시물), 최신순."""
+    items = []
+    for r in reels:
+        if not (r.get("title") and r.get("image")):
+            continue
+        c, j = tag_text(r["title"] + " " + r.get("desc", ""))
+        items.append({"t": r["title"], "d": (r.get("desc") or "")[:160], "date": r.get("date", ""), "img": r["image"],
+                      "code": r["code"], "k": "영상", "c": c, "j": j})
+    for it in work_items(cfg, posts, blogs):
+        if not it.get("image"):
+            continue
+        c, j = tag_text(it["title"])
+        items.append({"t": it["title"], "d": "", "date": it.get("date", ""), "img": it["image"], "href": it["href"],
+                      "ext": it["ext"], "k": "블로그" if it["ext"] else "인스타", "c": c, "j": j})
+    items.sort(key=lambda x: x.get("date") or "", reverse=True)
+    return items
+
+
+def track_href(it: dict, prefix: str) -> str:
+    if it.get("code"):
+        return (f'href="https://www.instagram.com/reel/{esc(it["code"])}/" data-code="{esc(it["code"])}" '
+                f'target="_blank" rel="noopener"')
+    if it.get("ext"):
+        return f'href="{esc(it["href"])}" target="_blank" rel="noopener"'
+    return f'href="{prefix}{esc(it["href"])}"'
+
+
+def track_rows(items: list[dict], prefix: str) -> str:
+    rows = []
+    for i, it in enumerate(items):
+        kind = (PLAY_SVG if it.get("code") else "") + esc(it.get("k", ""))
+        rows.append(f'<li style="--i:{i}"><a {track_href(it, prefix)}><span class="ph">'
+                    f'<img src="{prefix}{esc(it["img"])}" alt="" loading="lazy"><span class="kind">{kind}</span></span>'
+                    f'<b>{esc(it["t"])}</b><small>{esc(it.get("date", "").replace("-", "."))}</small></a></li>')
+    return "".join(rows)
+
+
+def chip_rows(items: list[dict]) -> str:
+    def row(group: str, defs: list) -> str:
+        out = []
+        for name, _ in defs:
+            n = sum(1 for it in items if name in it[group])
+            if n >= 2:
+                out.append(f'<button type="button" class="chip" data-g="{group}" data-v="{esc(name)}" aria-pressed="false">{esc(name)}<em>{n}</em></button>')
+        return "".join(out)
+    return (f'<div class="chipset"><p class="chip-label" id="lab-c">차종</p><div class="chips" role="group" aria-labelledby="lab-c">{row("c", CARS)}</div>'
+            f'<p class="chip-label" id="lab-j">작업</p><div class="chips" role="group" aria-labelledby="lab-j">{row("j", JOBS)}</div></div>')
+
+
+def search_form(action: str) -> str:
+    return (f'<form class="find" role="search" action="{action}"><label class="vh" for="q">작업사례 검색</label>'
+            f'<input id="q" name="q" type="search" placeholder="예: PV5 리프트업" autocomplete="off" enterkeyhint="search">'
+            f'<button type="submit">{SEARCH_SVG}<span>찾기</span></button></form>')
+
+
+SEARCH_JS = r"""(function(){
+var box=document.querySelector('[data-search]');if(!box)return;var root=document.querySelector('[data-search-root]')||box;
+var P=box.getAttribute('data-prefix')||'',HOME=box.hasAttribute('data-home'),PAGE=HOME?8:30,shown=PAGE;
+var input=root.querySelector('input[type=search]'),form=root.querySelector('form.find'),list=root.querySelector('ol.tracks'),
+out=root.querySelector('output'),more=root.querySelector('.tl-more'),moreBtn=root.querySelector('.more-btn'),band=root.querySelector('.band.thin'),
+chips=[].slice.call(root.querySelectorAll('.chip')),data=null,t=null;
+function norm(s){return (s||'').toLowerCase().replace(/\s+/g,'')}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sel(){var c={};chips.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')c[b.getAttribute('data-g')]=b.getAttribute('data-v')});return c}
+function ok(it,words,c){if(c.c&&it.c.indexOf(c.c)<0)return false;if(c.j&&it.j.indexOf(c.j)<0)return false;
+for(var i=0;i<words.length;i++){if(it._n.indexOf(words[i])<0)return false}return true}
+function href(it){if(it.code)return 'href="https://www.instagram.com/reel/'+esc(it.code)+'/" data-code="'+esc(it.code)+'" target="_blank" rel="noopener"';
+if(it.ext)return 'href="'+esc(it.href)+'" target="_blank" rel="noopener"';return 'href="'+P+esc(it.href)+'"'}
+var PLAY='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+function row(it,i){return '<li style="--i:'+(i%PAGE)+'"><a '+href(it)+'><span class="ph"><img src="'+P+esc(it.img)+'" alt="" loading="lazy"><span class="kind">'+(it.code?PLAY:'')+esc(it.k)+'</span></span><b>'+esc(it.t)+'</b><small>'+esc((it.date||'').replace(/-/g,'.'))+'</small></a></li>'}
+function params(q,c){var p=[];if(q)p.push('q='+encodeURIComponent(q));if(c.c)p.push('c='+encodeURIComponent(c.c));if(c.j)p.push('j='+encodeURIComponent(c.j));return p.join('&')}
+function render(fresh){if(!data)return;var q=input.value.trim(),c=sel(),words=q.split(/\s+/).map(norm).filter(Boolean);
+var res=data.filter(function(it){return ok(it,words,c)});var filtering=!!(q||c.c||c.j);
+out.textContent=filtering?('찾은 사례 '+res.length+'건'):('전체 '+data.length+'건 · 최신순');
+list.innerHTML=res.length?res.slice(0,shown).map(row).join(''):'<li class="empty">맞는 작업사례가 아직 없어요. 다른 말로 찾아보시거나 전화로 물어보세요.</li>';
+var ps=params(q,c);
+if(more){more.setAttribute('href',P+'posts/index.html'+(ps?'?'+ps:''));more.lastChild&&(more.querySelector('span').textContent=filtering?('찾은 사례 '+res.length+'건 전부 보기'):('작업사례 '+data.length+'건 전부 보기'))}
+if(moreBtn)moreBtn.hidden=res.length<=shown;
+if(!HOME&&history.replaceState)history.replaceState(null,'',location.pathname+(ps?'?'+ps:''));
+if(fresh&&band){band.classList.remove('ff');void band.offsetWidth;band.classList.add('ff')}}
+function later(){clearTimeout(t);t=setTimeout(function(){shown=PAGE;render(true)},140)}
+input.addEventListener('input',later);
+chips.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')==='true',g=b.getAttribute('data-g');
+chips.forEach(function(x){if(x.getAttribute('data-g')===g)x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on?'false':'true');shown=PAGE;render(true)})});
+if(form)form.addEventListener('submit',function(e){if(HOME){e.preventDefault();location.href=P+'posts/index.html'+(params(input.value.trim(),sel())?'?'+params(input.value.trim(),sel()):'')}else{e.preventDefault();input.blur()}});
+if(moreBtn)moreBtn.addEventListener('click',function(){shown+=PAGE;render(false)});
+if(!HOME){var u=new URLSearchParams(location.search);if(u.get('q'))input.value=u.get('q');
+['c','j'].forEach(function(g){var v=u.get(g);if(v)chips.forEach(function(b){if(b.getAttribute('data-g')===g&&b.getAttribute('data-v')===v)b.setAttribute('aria-pressed','true')})})}
+fetch(P+'search.json').then(function(r){return r.json()}).then(function(d){d.forEach(function(it){it._n=norm(it.t+' '+(it.d||'')+' '+it.c.join(' ')+' '+it.j.join(' '))});data=d;
+if(!HOME||input.value)render(false);else if(more)render(false)}).catch(function(){});
+})();"""
+
+MODAL = """<div class="reel-modal" id="reelModal" role="dialog" aria-modal="true" aria-label="작업 영상"><button type="button">닫기</button><iframe title="인스타그램 작업 영상" allow="autoplay; encrypted-media" allowfullscreen></iframe><a target="_blank" rel="noopener">인스타그램에서 보기</a></div>
+<script>(function(){var m=document.getElementById('reelModal'),f=m.querySelector('iframe'),l=m.querySelector('a'),b=m.querySelector('button'),last=null;
+function close(){m.classList.remove('on');f.src='about:blank';if(last)last.focus()}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-code]');if(!a)return;e.preventDefault();last=a;
+f.src='https://www.instagram.com/reel/'+a.getAttribute('data-code')+'/embed/captioned/';l.href=a.href;m.classList.add('on');b.focus()});
+m.addEventListener('click',function(e){if(e.target!==f&&e.target!==l)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()})})();</script>"""
+
+
+def analytics(cfg: dict) -> str:
+    """하루 방문자 수 세기: site_config 의 ga4_id(구글 애널리틱스) 가 있을 때만 붙임. 전화 버튼 누른 횟수도 'phone_call' 로 셈."""
+    gid = cfg.get("ga4_id", "")
+    if not filled(gid):
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(gid)}"></script>'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{esc(gid)}');"
+            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"tel:\"]');"
+            "if(a)gtag('event','phone_call',{phone:a.getAttribute('href').slice(4)})});</script>")
+
+
+def shown_phones(cfg: dict) -> list[tuple[str, str]]:
+    """홈페이지에 보이는 (이름, 번호) 순서. phones_display_order 가 있으면 그 순서 (검색용 대표번호 phones[0] 은 그대로)."""
+    labels = cfg.get("phone_labels", [])
+    named = [(labels[i] if i < len(labels) and filled(labels[i]) else "", p) for i, p in enumerate(cfg.get("phones", [])) if filled(p)]
+    order = [p for p in cfg.get("phones_display_order", []) if filled(p)]
+    if order:
+        named.sort(key=lambda x: order.index(x[1]) if x[1] in order else len(order))
+    return named
+
+
+def main_phone(cfg: dict) -> str:
+    shown = shown_phones(cfg)
+    return shown[0][1] if shown else ""
 
 
 def page(cfg: dict, title: str, desc: str, body: str, path: str, prefix: str = "", extra_ld=None, og_img="og.jpg") -> str:
@@ -377,24 +631,29 @@ def page(cfg: dict, title: str, desc: str, body: str, path: str, prefix: str = "
         ("bing_site_verification", "msvalidate.01")) if filled(cfg.get(k)))
     canon = f'<link rel="canonical" href="{esc(abs_url(cfg, path))}">' if filled(cfg.get("site_url")) else ""
     og = abs_url(cfg, og_img)
+    ph = main_phone(cfg)
+    call = f'<a class="callpill top" href="tel:{esc(ph)}" aria-label="전화 상담 {esc(ph)}">{PHONE_SVG}<span>전화 상담 <span class="num">{esc(ph)}</span></span></a>' if ph else ""
     return f"""<!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc[:155])}">
 <meta name="keywords" content="{esc(cfg.get('keywords', ''))}">
+<meta name="theme-color" content="#0c0e0f">
 {verify}{canon}
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc[:155])}"><meta property="og:image" content="{esc(og)}">
 <meta property="og:locale" content="ko_KR">
 <link rel="alternate" type="application/rss+xml" title="{esc(cfg['name'])}" href="{prefix}rss.xml">
+{FONT_LINKS}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>{CSS}</style>
+<style>{CSS}</style>{analytics(cfg)}
 </head><body>
-<header class="top"><div class="wrap"><a href="{prefix}index.html">{esc(cfg['name'])}</a>
-<nav><a href="{prefix}index.html#services">작업</a><a href="{prefix}posts/index.html">작업사례</a><a href="{prefix}reels/index.html">릴스</a><a href="{prefix}guide/index.html">자주 묻는 질문</a><a href="{prefix}index.html#reviews">후기</a><a href="{prefix}index.html#contact">오시는 길</a></nav></div></header>
-{body}
+<header class="top"><div class="wrap"><a class="logo" href="{prefix}index.html"><b>{esc(cfg['name'])}</b><small>TIRE GARAGE MOTORS · 2011</small></a>
+<nav class="main" aria-label="주 메뉴"><a href="{prefix}posts/index.html">작업사례 검색</a><a href="{prefix}reels/index.html">작업 영상</a><a href="{prefix}guide/index.html">자주 묻는 질문</a><a href="{prefix}index.html#contact">오시는 길</a></nav>{call}</div></header>
+<main>{body}</main>
 {footer(cfg)}
+{MODAL}
 </body></html>"""
 
 
@@ -404,7 +663,9 @@ def footer(cfg: dict) -> str:
     links = " ".join(f'<a href="{esc(u)}" rel="noopener" target="_blank">{names.get(k, k)}</a>'
                      for k, u in cfg.get("links", {}).items() if filled(u))
     addr = esc(cfg["address"]) if filled(cfg.get("address")) else ""
-    return f'<footer><div class="wrap"><p>{links}</p><p>{esc(cfg["name"])} {addr}</p></div></footer>'
+    tel = " · ".join(f'{esc(n) + " " if n else ""}<a href="tel:{esc(p)}">{esc(p)}</a>' for n, p in shown_phones(cfg))
+    return (f'<footer><div class="wrap"><p class="fname">{esc(cfg["name"])}</p>'
+            f'<p>{addr}</p><p>상담 전화 {tel}</p><p>{links}</p></div></footer>')
 
 
 SHORT_NAME_RE = re.compile(r"타이어\s?게러지(\s?모터스)?")
@@ -441,9 +702,9 @@ def post_cards(cfg: dict, items: list[dict], prefix: str) -> str:
 
 def reel_tile(cfg: dict, r: dict, prefix: str, full: bool) -> str:
     title = r.get("title") or f'{cfg["name"]} 작업 영상'
+    views = f'<span class="play">{PLAY_SVG}{esc(r["views"])}</span>' if r.get("views") and r["views"] != "0" else f'<span class="play">{PLAY_SVG}영상</span>'
     a = (f'<a href="https://www.instagram.com/reel/{esc(r["code"])}/" data-code="{esc(r["code"])}" target="_blank" rel="noopener" title="{esc(title)}">'
-         f'<img src="{prefix}{esc(r["image"])}" alt="{esc(title)} - {esc(cfg["name"])} 릴스" loading="lazy">'
-         + (f'<span>▷ {esc(r["views"])}</span>' if r.get("views") and r["views"] != "0" else "") + "</a>")
+         f'<img src="{prefix}{esc(r["image"])}" alt="{esc(title)} - {esc(cfg["name"])} 작업 영상" loading="lazy">{views}</a>')
     if not full:
         return a
     # 릴스 페이지: 영상 아래에 제목·설명을 글로 적어 둠 (AI 검색은 영상이 아니라 글을 읽음)
@@ -452,21 +713,11 @@ def reel_tile(cfg: dict, r: dict, prefix: str, full: bool) -> str:
     return f'<div class="rc">{a}<h3>{esc(title)}</h3>{desc}{when}</div>'
 
 
-def reel_grid(cfg: dict, reels: list[dict], prefix: str, total: int, full: bool = False) -> str:
-    """인스타그램 프로필 화면처럼 보이는 릴스 칸. 누르면 홈페이지 안에서 바로 재생."""
-    ig = cfg.get("links", {}).get("instagram", "")
-    handle = ig.rstrip("/").rsplit("/", 1)[-1] if ig else ""
+def reel_grid(cfg: dict, reels: list[dict], prefix: str, total: int, full: bool = False, home: bool = False) -> str:
+    """작업 영상 칸. 누르면 홈페이지 안에서 바로 재생 (재생 창은 page() 에 한 번만 있음)."""
     tiles = "".join(reel_tile(cfg, r, prefix, full) for r in reels if r.get("image"))
-    follow = f'<a class="ig-follow" href="{esc(ig)}" target="_blank" rel="noopener">팔로우</a>' if ig else ""
-    return f"""<div class="ig"><div class="ig-head"><div class="ig-av"><span>TG</span></div>
-<div><div class="ig-name">{esc(handle)}</div><div class="ig-sub">{esc(cfg['name'])} · 릴스 {total}개</div></div>{follow}</div>
-<div class="ig-tab">▶ 릴스</div><div class="reels{' full' if full else ''}">{tiles}</div></div>
-<div class="reel-modal" id="reelModal"><button aria-label="닫기">×</button><iframe title="인스타그램 릴스" allow="autoplay; encrypted-media" allowfullscreen></iframe><a target="_blank" rel="noopener">인스타그램에서 보기 ›</a></div>
-<script>(function(){{var m=document.getElementById('reelModal'),f=m.querySelector('iframe'),l=m.querySelector('a');
-function close(){{m.classList.remove('on');f.src='about:blank'}}
-document.querySelectorAll('.reels a').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();
-f.src='https://www.instagram.com/reel/'+a.dataset.code+'/embed/captioned/';l.href=a.href;m.classList.add('on')}})}});
-m.addEventListener('click',function(e){{if(e.target!==f&&e.target!==l)close()}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')close()}})}})();</script>"""
+    cls = "reels" + (" full" if full else "") + (" home" if home else "")
+    return f'<div class="{cls}">{tiles}</div>'
 
 
 def ext(url: str, label: str, cls: str = "btn") -> str:
@@ -481,11 +732,11 @@ def blog_buttons(cfg: dict) -> str:
 def blog_section(cfg: dict) -> str:
     links = cfg.get("links", {})
     btns = (ext(links.get("naver_review"), "네이버 방문자 리뷰 보기")
-            + ext(links.get("google_review"), "구글 리뷰 쓰기", "btn google")
-            + ext(cfg.get("naver_booking") or links.get("naver_place"), "네이버 예약·길찾기")
+            + ext(links.get("google_review"), "구글 리뷰 쓰기")
+            + ext(cfg.get("naver_booking") or links.get("naver_place"), "네이버 지도·길찾기")
             + blog_buttons(cfg))
-    return (f'<section id="reviews"><div class="wrap"><h2>고객 후기 · 블로그</h2>'
-            f'<p class="muted">방문 고객 리뷰는 네이버에서 확인하세요. 구글 리뷰도 한 줄 남겨주시면 큰 힘이 됩니다. 블로그에 새 작업 후기를 쓰면 위 작업사례에도 자동으로 올라옵니다.</p>'
+    return (f'<section id="reviews"><div class="wrap"><h2>후기 · 블로그</h2>'
+            f'<p class="sec-sub">다녀가신 분들의 리뷰는 네이버에서 보실 수 있어요. 블로그에 새 작업 후기가 올라오면 위 작업사례 목록에도 저절로 들어갑니다.</p>'
             f'<div class="navbtns">{btns}</div></div></section>')
 
 
@@ -501,54 +752,74 @@ def latest_photo(cfg: dict, posts: list[dict], blogs: list[dict], reels: list[di
 
 
 def build_index(cfg: dict, posts: list[dict], blogs: list[dict], reels: list[dict]) -> str:
-    phones = [p for p in cfg.get("phones", []) if filled(p)]
-    labels = cfg.get("phone_labels", [])
-    named = [(labels[i] + " " if i < len(labels) and filled(labels[i]) else "", p) for i, p in enumerate(phones)]
-    call = ('<div class="calls">' + "".join(f'<a class="btn" href="tel:{esc(p)}">📞 {esc(n)}{esc(p)}</a>' for n, p in named) + "</div>") if phones else ""
-    links = cfg["links"]
-    book = (ext(cfg.get("naver_booking") or links.get("naver_place"), "네이버 예약", "btn ghost")
-            + ext(links.get("naver_review"), "네이버 리뷰", "btn ghost"))
-    svc = "".join(f'<div class="card"><h3>{esc(s["title"])}</h3><p>{esc(s["text"])}</p></div>' for s in cfg["services"])
+    named = [(n + " " if n else "", p) for n, p in shown_phones(cfg)]
+    phones = [p for _, p in named]
+    ph = main_phone(cfg)
+    hours = [h for h in cfg.get("hours", []) if filled(h.get("time"))]
+    first_hours = f"{hours[0]['days']} {hours[0]['time']}" if hours else ""
 
-    recent = work_items(cfg, posts, blogs)[: int(cfg.get("posts_on_home", 12))]
-    posts_html = (post_cards(cfg, recent, "") + '<p style="margin-top:16px"><a class="btn" href="posts/index.html">작업사례 전체 보기</a></p>'
-                  if recent else '<p class="muted">작업 사진이 곧 올라옵니다.</p>')
+    items = search_items(cfg, posts, blogs, reels)
+    total = len(items)
+    strip = "".join(f'<img src="{esc(r["image"])}" alt="" {"fetchpriority=\"high\"" if i == 0 else "loading=\"lazy\""}>'
+                    for i, r in enumerate([r for r in reels if r.get("image")][:5]))
+    hero = f"""<div class="hero"><div class="strip" aria-hidden="true">{strip}</div><div class="wrap">
+<h1>마지막에 찾는<br><em>오프로드·하체</em> 전문</h1>
+<p class="lede">남양주 진접에서 PV5·타스만·랭글러·무쏘 리프트업부터 타이어 교체·종합정비까지. 실제로 작업한 <b>{total}건</b>을 내 차로 찾아보세요.</p>
+{search_form("posts/index.html")}
+{chip_rows(items)}
+</div></div>
+<section id="work" data-search data-home data-prefix=""><div class="wrap">
+<div class="tl-head"><h2>최근 작업</h2><output aria-live="polite">전체 {total}건 · 최신순</output></div>
+<ol class="tracks">{track_rows(items[:8], "")}</ol>
+<a class="tl-more" href="posts/index.html"><span>작업사례 {total}건 전부 보기</span>{ARROW_SVG}</a>
+</div></section>"""
+
+    def svc_rows(svcs: list[dict]) -> str:
+        return "".join(f'<li><b>{esc(s["title"])}</b><p>{esc(s["text"])}</p></li>' for s in svcs)
+    svcs = [s for s in cfg["services"] if not re.search(r"since|경력", s["title"], re.I)]  # 경력 소개는 작업이 아니라서 뺌
+    side_a = [s for s in svcs if re.search(r"리프트|오프로드|휀다|하체", s["title"])]
+    side_b = [s for s in svcs if s not in side_a]
+    sides = f"""<section id="services" class="alt"><div class="wrap"><h2>무슨 작업을 하나요</h2>
+<p class="sec-sub">{esc(cfg['description'])}</p>
+<div class="svc"><div class="svc-col main"><h3>오프로드·하체 튜닝</h3><p>리프트업 · 오버휀다 · 오프로드 타이어</p><ul>{svc_rows(side_a)}</ul></div>
+<div class="svc-col"><h3>타이어·정비</h3><p>국산·수입 타이어 · 얼라인먼트 · 종합정비</p><ul>{svc_rows(side_b)}</ul></div></div>
+<p class="navbtns">{f'<a class="btn red" href="tel:{esc(ph)}">{PHONE_SVG}전화로 상담하기 {esc(ph)}</a>' if ph else ''}<a class="btn" href="#contact">오시는 길</a></p></div></section>"""
+
+    n_reels = int(cfg.get("reels_on_home", 12))
+    ig = cfg.get("links", {}).get("instagram", "")
+    reels_html = (f'<section id="reels"><div class="wrap"><div class="sec-top"><div><h2>작업 영상</h2>'
+                  f'<p class="sec-sub">누르면 이 화면에서 바로 재생돼요. 지금까지 {len(reels)}편.</p></div>'
+                  f'<div><a class="btn" href="reels/index.html">영상 {len(reels)}편 모두 보기</a>'
+                  + (f'<a class="btn" href="{esc(ig)}" target="_blank" rel="noopener">인스타그램</a>' if ig else "")
+                  + f'</div></div>{reel_grid(cfg, reels[:n_reels], "", len(reels), home=True)}</div></section>'
+                  if reels else "")
 
     guides = load_guides()
-    guides_html = (f'<section id="faq"><div class="wrap"><h2>자주 묻는 질문</h2>{guide_cards(guides, "")}</div></section>' if guides else "")
-    n_reels = int(cfg.get("reels_on_home", 12))
-    reels_html = (f'<section id="reels"><div class="wrap"><h2>릴스 · 작업 영상</h2>{reel_grid(cfg, reels[:n_reels], "", len(reels))}'
-                  f'<p style="margin-top:16px"><a class="btn" href="reels/index.html">릴스 전체 보기 ({len(reels)}개)</a></p></div></section>'
-                  if reels else "")
+    guides_html = (f'<section id="faq"><div class="wrap"><h2>자주 묻는 질문</h2>'
+                   f'<p class="sec-sub">손님들이 가장 많이 물어보시는 것을 실제 작업으로 답했어요.</p>{guide_cards(guides, "")}</div></section>'
+                   if guides else "")
 
     info = []
     if filled(cfg.get("address")):
         jibun = f'<br><span class="muted">(지번) {esc(cfg["address_jibun"])}</span>' if filled(cfg.get("address_jibun")) else ""
         info.append(f"<dt>주소</dt><dd>{esc(cfg['address'])}{jibun}</dd>")
     if phones:
-        info.append("<dt>전화</dt><dd>" + "<br>".join(f'{esc(n)}<a href="tel:{esc(p)}">{esc(p)}</a>' for n, p in named) + "</dd>")
-    hours = [h for h in cfg.get("hours", []) if filled(h.get("time"))]
+        info.append("<dt>전화 상담</dt><dd>" + "<br>".join(f'{esc(n)}<a href="tel:{esc(p)}">{esc(p)}</a>' for n, p in named) + "</dd>")
     if hours:
         info.append("<dt>영업시간</dt><dd>" + "<br>".join(f"{esc(h['days'])} {esc(h['time'])}" for h in hours) + "</dd>")
     mapq = cfg["address"] if filled(cfg.get("address")) else ""
-    mp = (f'<iframe class="map" loading="lazy" title="지도" src="https://www.google.com/maps?q={esc(mapq)}&output=embed"></iframe>'
+    mp = (f'<iframe class="map" loading="lazy" title="타이어게러지모터스 위치 지도" src="https://www.google.com/maps?q={esc(mapq)}&output=embed"></iframe>'
           if mapq else "")
 
-    # 맨 위 배경: 인스타 최신 사진, 없으면 기본 사진
-    hero_img = latest_photo(cfg, posts, blogs, reels)  # 매일 2번 빌드 때마다 최신 사진으로 바뀜
-    hero_bg = f'background-image:linear-gradient(90deg,#000c 0%,#0008 55%,#0003 100%),url({esc(hero_img)})'
-    body = f"""
-<div class="hero" style="{hero_bg}"><div class="wrap">
-<h1>{esc(cfg['name'])}</h1><p>{esc(cfg['tagline'])}</p>{call}{book}
-</div></div>
-<section><div class="wrap"><h2>매장 소개</h2><p>{esc(cfg['description'])}</p></div></section>
-<section id="services"><div class="wrap"><h2>주요 작업</h2><div class="grid">{svc}</div></div></section>
-{guides_html}
-<section><div class="wrap"><h2>최근 작업사례</h2>{posts_html}</div></section>
+    body = f"""<div data-search-root>{hero}</div>
+{sides}
 {reels_html}
+{guides_html}
 {blog_section(cfg)}
-<section id="contact"><div class="wrap"><h2>오시는 길 · 문의</h2>
-<div class="grid"><dl class="info card">{''.join(info) or '<dd class="muted">준비 중</dd>'}</dl>{mp}</div></div></section>"""
+<section id="contact" class="alt"><div class="wrap"><h2>오시는 길 · 전화 상담</h2>
+<p class="sec-sub">차종과 하고 싶은 작업을 전화로 말씀해 주시면 재고와 일정을 바로 알려드려요.</p>
+<div class="contact"><dl class="info">{''.join(info) or '<dd class="muted">준비 중</dd>'}</dl>{mp}</div></div></section>
+<script src="search.js" defer></script>"""
     return page(cfg, f"{cfg['name']} | {cfg['tagline']}", cfg["description"], body, "")
 
 
@@ -558,11 +829,11 @@ def build_post(cfg: dict, p: dict) -> str:
     img = f'<img src="../{esc(p["image"])}" alt="{esc(title)}">' if p.get("image") else ""
     d = post_date(p)
     ig = f'<p><a href="{esc(p["permalink"])}" target="_blank" rel="noopener">인스타그램에서 보기</a></p>' if p.get("permalink") else ""
-    body = f"""<div class="wrap"><article>{img}
-<h1 style="font-size:24px">{esc(title)}</h1><p class="muted">{d:%Y.%m.%d}</p>
+    body = f"""<div class="wrap page"><article>{img}
+<h1>{esc(title)}</h1><p class="muted">{d:%Y.%m.%d}</p>
 <div class="body">{esc(body_txt)}</div>
 <p class="tags">{' '.join('#' + esc(t) for t in tags)}</p>{ig}
-<p><a class="btn" href="../index.html#contact">문의·오시는 길</a></p></article></div>"""
+<p><a class="btn" href="../index.html#contact">전화 상담·오시는 길</a></p></article></div>"""
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": title,
           "datePublished": p.get("timestamp", ""), "author": {"@type": "Organization", "name": cfg["name"]},
           "keywords": ", ".join(tags)}
@@ -572,12 +843,22 @@ def build_post(cfg: dict, p: dict) -> str:
     return page(cfg, f"{title} | {cfg['name']}", desc, body, f"posts/{p['id']}.html", "../", ld, p.get("image") or "og.jpg")
 
 
-def build_post_list(cfg: dict, posts: list[dict], blogs: list[dict]) -> str:
-    items = work_items(cfg, posts, blogs)
+def build_post_list(cfg: dict, posts: list[dict], blogs: list[dict], reels: list[dict]) -> str:
+    items = search_items(cfg, posts, blogs, reels)
     more = blog_buttons(cfg)
-    body = (f'<div class="wrap"><section><h2>작업사례</h2>{post_cards(cfg, items, "../") if items else "<p>준비 중</p>"}'
-            f'<div class="navbtns">{more}</div></section></div>')
-    return page(cfg, f"작업사례 | {cfg['name']}", f"{cfg['name']} 타이어 교체·정비·오프로드 튜닝 작업사례 모음", body, "posts/index.html", "../")
+    body = f"""<div class="wrap page" data-search data-prefix="../">
+<h1>작업사례 검색</h1>
+<p class="sec-sub">작업 영상과 블로그 후기 {len(items)}건을 한곳에 모았어요. 차종이나 작업을 고르시면 맞는 사례만 보여드려요.</p>
+{search_form("index.html")}
+{chip_rows(items)}
+<div class="tl-head" style="margin-top:44px"><h2>결과</h2><output aria-live="polite">전체 {len(items)}건 · 최신순</output></div>
+<ol class="tracks">{track_rows(items[:30], "../")}</ol>
+<button type="button" class="btn more-btn"{'' if len(items) > 30 else ' hidden'}>더 보기</button>
+<div class="navbtns">{more}</div>
+</div>
+<script src="../search.js" defer></script>"""
+    return page(cfg, f"작업사례 검색 | {cfg['name']}", f"{cfg['name']} 리프트업·오프로드 타이어·하체·타이어 교체 작업사례 {len(items)}건을 차종과 작업으로 찾아보세요",
+                body, "posts/index.html", "../")
 
 
 def reel_schema(cfg: dict, reels: list[dict]) -> dict:
@@ -596,7 +877,7 @@ def reel_schema(cfg: dict, reels: list[dict]) -> dict:
 def build_reel_list(cfg: dict, reels: list[dict]) -> str:
     intro = ('<p class="muted">남양주 진접 타이어게러지모터스의 실제 작업 영상입니다. 타스만·PV5·렉스턴 스포츠·랭글러 리프트업, '
              '오버휀다·구조변경, AT·MT 오프로드 타이어, 3D 얼라인먼트 작업을 영상과 글로 정리했습니다.</p>')
-    body = f'<div class="wrap"><section><h1 style="font-size:26px">릴스 · 작업 영상</h1>{intro}{reel_grid(cfg, reels, "../", len(reels), True)}</section></div>'
+    body = f'<div class="wrap page"><h1>작업 영상</h1>{intro}<h2 class="vh">영상 목록</h2>{reel_grid(cfg, reels, "../", len(reels), True)}</div>'
     return page(cfg, f"릴스 · 작업 영상 | {cfg['name']}", f"{cfg['name']} 타스만·PV5·렉스턴 리프트업, 오버휀다 구조변경, 오프로드 타이어, 얼라인먼트 작업 영상 모음",
                 body, "reels/index.html", "../", reel_schema(cfg, reels))
 
@@ -607,9 +888,9 @@ def load_guides() -> list[dict]:
 
 
 def guide_cards(guides: list[dict], prefix: str) -> str:
-    return '<div class="grid guide-list">' + "".join(
-        f'<a href="{prefix}guide/{esc(g["slug"])}.html"><div class="card"><h3>{esc(g["title"])}</h3>'
-        f'<p>{esc(g["answer"][:90])}…</p></div></a>' for g in guides) + "</div>"
+    return '<div class="notes">' + "".join(
+        f'<a href="{prefix}guide/{esc(g["slug"])}.html"><h3>{esc(g["title"])}</h3>'
+        f'<p>{esc(g["answer"][:96])}…</p></a>' for g in guides) + "</div>"
 
 
 def build_guide(cfg: dict, g: dict, reels: list[dict], blogs: list[dict], guides: list[dict]) -> str:
@@ -629,14 +910,14 @@ def build_guide(cfg: dict, g: dict, reels: list[dict], blogs: list[dict], guides
     bl_html = ('<h2>작업 후기 (네이버 블로그)</h2><ul>' + "".join(
         f'<li><a href="{esc(b["link"])}" target="_blank" rel="noopener">{esc(full_name(b["title"]))}</a> <span class="muted">{esc(b["date"])}</span></li>'
         for b in bl) + "</ul>") if bl else ""
-    phones = [p for p in cfg.get("phones", []) if filled(p)]
-    call = f'<p><a class="btn" href="tel:{esc(phones[0])}">📞 전화 상담 {esc(phones[0])}</a> <a class="btn ghost" href="../index.html#contact">오시는 길</a></p>' if phones else ""
+    phones = [main_phone(cfg)] if main_phone(cfg) else []
+    call = f'<p><a class="btn red" href="tel:{esc(phones[0])}">{PHONE_SVG}전화 상담 {esc(phones[0])}</a><a class="btn" href="../index.html#contact">오시는 길</a></p>' if phones else ""
     others = [o for o in guides if o["slug"] != g["slug"]]
     more = ('<h2>다른 질문</h2><ul>' + "".join(f'<li><a href="{esc(o["slug"])}.html">{esc(o["title"])}</a></li>' for o in others) + "</ul>") if others else ""
     updated = g.get("updated") or datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    body = f"""<div class="wrap"><article class="guide">
+    body = f"""<div class="wrap page"><article class="guide">
 <p class="muted"><a href="index.html">자주 묻는 질문</a> · 마지막 수정 {esc(updated)} · {esc(cfg['name'])} (남양주 진접, 2011년부터 튜닝·정비)</p>
-<h1 style="font-size:26px;line-height:1.35">{esc(g['title'])}</h1>
+<h1>{esc(g['title'])}</h1>
 <div class="answer">{esc(g['answer'])}</div>
 {''.join(secs)}{faq_html}{call}{rel_html}{bl_html}{more}</article></div>"""
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
@@ -649,9 +930,9 @@ def build_guide(cfg: dict, g: dict, reels: list[dict], blogs: list[dict], guides
 
 
 def build_guide_list(cfg: dict, guides: list[dict]) -> str:
-    body = (f'<div class="wrap"><section><h1 style="font-size:26px">자주 묻는 질문</h1>'
+    body = (f'<div class="wrap page"><h1>자주 묻는 질문</h1>'
             f'<p class="muted">리프트업·오버휀다·구조변경·오프로드 타이어·얼라인먼트, 손님들이 가장 많이 묻는 것을 실제 작업 사례로 답했습니다.</p>'
-            f'{guide_cards(guides, "../")}</section></div>')
+            f'{guide_cards(guides, "../")}</div>')
     return page(cfg, f"자주 묻는 질문 | {cfg['name']}", f"{cfg['name']} 리프트업·구조변경·오프로드 타이어·얼라인먼트 자주 묻는 질문", body, "guide/index.html", "../")
 
 
@@ -739,7 +1020,10 @@ def main() -> int:
     REEL_DIR.mkdir(exist_ok=True)
     (ROOT / "index.html").write_text(build_index(cfg, ordered, blogs, reels), encoding="utf-8")
     (REEL_DIR / "index.html").write_text(build_reel_list(cfg, reels), encoding="utf-8")
-    (POST_DIR / "index.html").write_text(build_post_list(cfg, ordered, blogs), encoding="utf-8")
+    (POST_DIR / "index.html").write_text(build_post_list(cfg, ordered, blogs, reels), encoding="utf-8")
+    # 작업사례 검색용 목록·스크립트 (홈·작업사례 페이지가 읽음)
+    (ROOT / "search.json").write_text(json.dumps(search_items(cfg, ordered, blogs, reels), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ROOT / "search.js").write_text(SEARCH_JS, encoding="utf-8")
     for p in ordered:
         (POST_DIR / f"{p['id']}.html").write_text(build_post(cfg, p), encoding="utf-8")
     guides = load_guides()
