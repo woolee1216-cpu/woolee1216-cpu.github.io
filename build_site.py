@@ -318,8 +318,8 @@ h1,h2{font-weight:800;line-height:1.12}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ic{width:1.15em;height:1.15em;flex:none}
-header.top{position:sticky;top:0;z-index:40;background:rgba(12,14,15,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
-.calls-row{background:var(--acc);color:var(--on-acc)}
+header.top{position:sticky;top:46px;z-index:40;background:rgba(12,14,15,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.calls-row{background:var(--acc);color:var(--on-acc);position:sticky;top:0;z-index:41}
 .calls-row .wrap{display:flex;align-items:center;justify-content:flex-end;gap:4px 26px;min-height:46px}
 .cb-label{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;margin-right:auto}
 .cb{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;padding:9px 2px;font-variant-numeric:tabular-nums}
@@ -353,7 +353,7 @@ nav.main a:hover{color:var(--ink);background:var(--s2)}
  nav.main a:first-child{padding-left:0}
 }
 @media(max-width:380px){.callpill.top .num{display:none}}
-.hero{position:relative;min-height:min(86vh,780px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.hero{position:relative;min-height:min(68vh,640px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
 .strip{position:absolute;inset:0;display:flex;gap:3px}
 .strip img{flex:1;min-width:0;height:100%;object-fit:cover;filter:saturate(.95)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,15,.96) 0%,rgba(12,14,15,.86) 38%,rgba(12,14,15,.45) 72%,rgba(12,14,15,.3) 100%),linear-gradient(180deg,rgba(12,14,15,.55) 0%,rgba(12,14,15,0) 30%,rgba(12,14,15,.6) 80%,var(--bg) 100%)}
@@ -481,6 +481,47 @@ article .body{white-space:pre-line}
  section{padding:64px 0}
  .wrap{padding:0 18px}
 }
+.findbar{background:var(--s1);border-bottom:1px solid var(--line);padding:22px 0 20px}
+.find-title{font-weight:800;font-size:20px;margin:0 0 12px;letter-spacing:-.02em}
+.findbar h1{font-size:clamp(32px,4vw,48px);margin:0 0 6px;font-weight:900;letter-spacing:-.04em}
+.find-sub{color:var(--ink2);margin:0 0 16px}
+.findbar .find{max-width:none}
+.findbar .chipset{margin-top:14px;max-width:none;gap:8px 12px}
+.findbar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.findbar .chips::-webkit-scrollbar{display:none}
+.findbar .chip{flex:none;background:var(--s2)}
+.findbar .chip-label{padding-top:10px}
+.results{padding:26px 0 44px;border-bottom:1px solid var(--line)}
+.results .tl-head{align-items:center;margin-bottom:16px}
+.results output{font-size:20px;font-weight:800;color:var(--ink)}
+.clear-btn{min-height:44px;padding:8px 16px;font-size:15px;margin:0}
+.tracks.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.tracks.list li{border-bottom:1px solid var(--line)}
+.tracks.list a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0}
+.tracks.list .ph{aspect-ratio:1/1;border-radius:10px}
+.tracks.list .kind{left:6px;top:6px;font-size:12px;padding:3px 8px}
+.tracks.list b{margin-top:0;font-size:18px}
+.tracks.list .tx{min-width:0}
+.tracks.list small{font-size:15px}
+.tracks .noimg{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#203038;color:#cfe3ea;font-weight:800;font-size:15px}
+.page-results{border-bottom:0;padding-bottom:80px}
+@media(max-width:800px){.tracks.list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .findbar{padding:16px 0 14px}
+ .find-title{font-size:17px;margin-bottom:10px}
+ .findbar .chipset{grid-template-columns:auto minmax(0,1fr);gap:6px 10px}
+ .findbar .chip-label{padding-top:10px;font-size:14px}
+ .tracks.list a{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0}
+ .tracks.list b{font-size:16.5px}
+ .tracks.list small{font-size:14px}
+ .calls-row .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header.top{position:static}
+ .cb{flex-direction:row;justify-content:center;align-items:baseline;gap:6px;padding:7px 2px;border-left:1px solid rgba(17,17,17,.22);border-top:1px solid rgba(17,17,17,.22)}
+ .cb:nth-of-type(odd){border-left:0}
+ .cb:nth-of-type(-n+2){border-top:0}
+ .cb b{font-size:15px}
+ .hero .wrap{padding-top:200px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 """
 
@@ -526,6 +567,13 @@ def search_items(cfg: dict, posts: list[dict], blogs: list[dict], reels: list[di
         c, j = tag_text(it["title"])
         items.append({"t": it["title"], "d": "", "date": it.get("date", ""), "img": it["image"], "href": it["href"],
                       "ext": it["ext"], "k": "블로그" if it["ext"] else "인스타", "c": c, "j": j})
+    # 사진을 못 받은 블로그 글도 검색에는 넣음 (사진 자리는 '블로그' 표시)
+    have = {it["href"] for it in items if it.get("href")}
+    for b in blogs:
+        if b.get("link") and b["link"] not in have and not b.get("image"):
+            c, j = tag_text(b["title"] + " " + b.get("summary", ""))
+            items.append({"t": full_name(b["title"]), "d": b.get("summary", "")[:160], "date": b.get("date", ""), "img": "",
+                          "href": b["link"], "ext": True, "k": "블로그", "c": c, "j": j})
     items.sort(key=lambda x: x.get("date") or "", reverse=True)
     return items
 
@@ -543,9 +591,10 @@ def track_rows(items: list[dict], prefix: str) -> str:
     rows = []
     for i, it in enumerate(items):
         kind = (PLAY_SVG if it.get("code") else "") + esc(it.get("k", ""))
+        pic = f'<img src="{prefix}{esc(it["img"])}" alt="" loading="lazy">' if it.get("img") else '<span class="noimg">블로그 글</span>'
         rows.append(f'<li style="--i:{i}"><a {track_href(it, prefix)}><span class="ph">'
-                    f'<img src="{prefix}{esc(it["img"])}" alt="" loading="lazy"><span class="kind">{kind}</span></span>'
-                    f'<b>{esc(it["t"])}</b><small>{esc(it.get("date", "").replace("-", "."))}</small></a></li>')
+                    f'{pic}<span class="kind">{kind}</span></span>'
+                    f'<span class="tx"><b>{esc(it["t"])}</b><small>{esc(it.get("date", "").replace("-", "."))}</small></span></a></li>')
     return "".join(rows)
 
 
@@ -557,8 +606,11 @@ def chip_rows(items: list[dict]) -> str:
             if n >= 2:
                 out.append(f'<button type="button" class="chip" data-g="{group}" data-v="{esc(name)}" aria-pressed="false">{esc(name)}<em>{n}</em></button>')
         return "".join(out)
+    kinds = "".join(f'<button type="button" class="chip" data-g="k" data-v="{k}" aria-pressed="false">{k}<em>{n}</em></button>'
+                    for k, n in ((k, sum(1 for it in items if it["k"] == k)) for k in ("영상", "블로그")) if n)
     return (f'<div class="chipset"><p class="chip-label" id="lab-c">차종</p><div class="chips" role="group" aria-labelledby="lab-c">{row("c", CARS)}</div>'
-            f'<p class="chip-label" id="lab-j">작업</p><div class="chips" role="group" aria-labelledby="lab-j">{row("j", JOBS)}</div></div>')
+            f'<p class="chip-label" id="lab-j">작업</p><div class="chips" role="group" aria-labelledby="lab-j">{row("j", JOBS)}</div>'
+            f'<p class="chip-label" id="lab-k">보기</p><div class="chips" role="group" aria-labelledby="lab-k">{kinds}</div></div>')
 
 
 def search_form(action: str) -> str:
@@ -569,23 +621,25 @@ def search_form(action: str) -> str:
 
 SEARCH_JS = r"""(function(){
 var box=document.querySelector('[data-search]');if(!box)return;var root=document.querySelector('[data-search-root]')||box;
-var P=box.getAttribute('data-prefix')||'',HOME=box.hasAttribute('data-home'),PAGE=HOME?8:30,shown=PAGE;
-var input=root.querySelector('input[type=search]'),form=root.querySelector('form.find'),list=root.querySelector('ol.tracks'),
-out=root.querySelector('output'),more=root.querySelector('.tl-more'),moreBtn=root.querySelector('.more-btn'),band=root.querySelector('.band.thin'),
+var P=box.getAttribute('data-prefix')||'',HOME=box.hasAttribute('data-home'),PAGE=HOME?12:30,shown=PAGE;
+var input=root.querySelector('input[type=search]'),form=root.querySelector('form.find'),list=(root.querySelector('.results')||root).querySelector('ol.tracks'),
+rs=root.querySelector('.results')||root,out=rs.querySelector('output'),more=rs.querySelector('.tl-more'),moreBtn=rs.querySelector('.more-btn'),clr=root.querySelector('.clear-btn'),band=root.querySelector('.band.thin'),
 chips=[].slice.call(root.querySelectorAll('.chip')),data=null,t=null;
 function norm(s){return (s||'').toLowerCase().replace(/\s+/g,'')}
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function sel(){var c={};chips.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')c[b.getAttribute('data-g')]=b.getAttribute('data-v')});return c}
-function ok(it,words,c){if(c.c&&it.c.indexOf(c.c)<0)return false;if(c.j&&it.j.indexOf(c.j)<0)return false;
+function ok(it,words,c){if(c.c&&it.c.indexOf(c.c)<0)return false;if(c.j&&it.j.indexOf(c.j)<0)return false;if(c.k&&it.k!==c.k)return false;
 for(var i=0;i<words.length;i++){if(it._n.indexOf(words[i])<0)return false}return true}
 function href(it){if(it.code)return 'href="https://www.instagram.com/reel/'+esc(it.code)+'/" data-code="'+esc(it.code)+'" target="_blank" rel="noopener"';
 if(it.ext)return 'href="'+esc(it.href)+'" target="_blank" rel="noopener"';return 'href="'+P+esc(it.href)+'"'}
 var PLAY='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
-function row(it,i){return '<li style="--i:'+(i%PAGE)+'"><a '+href(it)+'><span class="ph"><img src="'+P+esc(it.img)+'" alt="" loading="lazy"><span class="kind">'+(it.code?PLAY:'')+esc(it.k)+'</span></span><b>'+esc(it.t)+'</b><small>'+esc((it.date||'').replace(/-/g,'.'))+'</small></a></li>'}
-function params(q,c){var p=[];if(q)p.push('q='+encodeURIComponent(q));if(c.c)p.push('c='+encodeURIComponent(c.c));if(c.j)p.push('j='+encodeURIComponent(c.j));return p.join('&')}
+function row(it,i){return '<li style="--i:'+(i%PAGE)+'"><a '+href(it)+'><span class="ph">'+(it.img?'<img src="'+P+esc(it.img)+'" alt="" loading="lazy">':'<span class="noimg">블로그 글</span>')+'<span class="kind">'+(it.code?PLAY:'')+esc(it.k)+'</span></span><span class="tx"><b>'+esc(it.t)+'</b><small>'+esc((it.date||'').replace(/-/g,'.'))+'</small></span></a></li>'}
+function params(q,c){var p=[];if(q)p.push('q='+encodeURIComponent(q));['c','j','k'].forEach(function(g){if(c[g])p.push(g+'='+encodeURIComponent(c[g]))});return p.join('&')}
 function render(fresh){if(!data)return;var q=input.value.trim(),c=sel(),words=q.split(/\s+/).map(norm).filter(Boolean);
-var res=data.filter(function(it){return ok(it,words,c)});var filtering=!!(q||c.c||c.j);
-out.textContent=filtering?('찾은 사례 '+res.length+'건'):('전체 '+data.length+'건 · 최신순');
+var res=data.filter(function(it){return ok(it,words,c)});var filtering=!!(q||c.c||c.j||c.k);
+if(HOME){var was=rs.hidden;rs.hidden=!filtering;if(filtering&&was&&fresh){var off=0;[].forEach.call(document.querySelectorAll('.calls-row,header.top'),function(el){if(getComputedStyle(el).position==='sticky')off+=el.offsetHeight});var y=rs.getBoundingClientRect().top+scrollY-off-8;if(y>scrollY+40||y<scrollY)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+if(clr)clr.hidden=!filtering;
+var what=[q,c.c,c.j,c.k].filter(Boolean).join(' · ');out.textContent=filtering?('“'+what+'” 찾은 사례 '+res.length+'건'):('전체 '+data.length+'건 · 최신순');
 list.innerHTML=res.length?res.slice(0,shown).map(row).join(''):'<li class="empty">맞는 작업사례가 아직 없어요. 다른 말로 찾아보시거나 전화로 물어보세요.</li>';
 var ps=params(q,c);
 if(more){more.setAttribute('href',P+'posts/index.html'+(ps?'?'+ps:''));more.lastChild&&(more.querySelector('span').textContent=filtering?('찾은 사례 '+res.length+'건 전부 보기'):('작업사례 '+data.length+'건 전부 보기'))}
@@ -598,8 +652,9 @@ chips.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttr
 chips.forEach(function(x){if(x.getAttribute('data-g')===g)x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on?'false':'true');shown=PAGE;render(true)})});
 if(form)form.addEventListener('submit',function(e){if(HOME){e.preventDefault();location.href=P+'posts/index.html'+(params(input.value.trim(),sel())?'?'+params(input.value.trim(),sel()):'')}else{e.preventDefault();input.blur()}});
 if(moreBtn)moreBtn.addEventListener('click',function(){shown+=PAGE;render(false)});
+if(clr)clr.addEventListener('click',function(){input.value='';chips.forEach(function(x){x.setAttribute('aria-pressed','false')});shown=PAGE;render(true);input.focus()});
 if(!HOME){var u=new URLSearchParams(location.search);if(u.get('q'))input.value=u.get('q');
-['c','j'].forEach(function(g){var v=u.get(g);if(v)chips.forEach(function(b){if(b.getAttribute('data-g')===g&&b.getAttribute('data-v')===v)b.setAttribute('aria-pressed','true')})})}
+['c','j','k'].forEach(function(g){var v=u.get(g);if(v)chips.forEach(function(b){if(b.getAttribute('data-g')===g&&b.getAttribute('data-v')===v)b.setAttribute('aria-pressed','true')})})}
 fetch(P+'search.json').then(function(r){return r.json()}).then(function(d){d.forEach(function(it){it._n=norm(it.t+' '+(it.d||'')+' '+it.c.join(' ')+' '+it.j.join(' '))});data=d;
 if(!HOME||input.value)render(false);else if(more)render(false)}).catch(function(){});
 })();"""
@@ -665,7 +720,7 @@ def page(cfg: dict, title: str, desc: str, body: str, path: str, prefix: str = "
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style>{analytics(cfg)}
 </head><body>
-<header class="top">{calls}<div class="wrap"><a class="logo" href="{prefix}index.html"><b>{esc(cfg['name'])}</b><small>TIRE GARAGE MOTORS · 2011</small></a>
+{calls}<header class="top"><div class="wrap"><a class="logo" href="{prefix}index.html"><b>{esc(cfg['name'])}</b><small>TIRE GARAGE MOTORS · 2011</small></a>
 <nav class="main" aria-label="주 메뉴"><a href="{prefix}posts/index.html">작업사례 검색</a><a href="{prefix}reels/index.html">작업 영상</a><a href="{prefix}guide/index.html">자주 묻는 질문</a><a href="{prefix}index.html#contact">오시는 길</a></nav></div></header>
 <main>{body}</main>
 {footer(cfg)}
@@ -778,14 +833,22 @@ def build_index(cfg: dict, posts: list[dict], blogs: list[dict], reels: list[dic
     total = len(items)
     strip = "".join(f'<img src="{esc(r["image"])}" alt="" {"fetchpriority=\"high\"" if i == 0 else "loading=\"lazy\""}>'
                     for i, r in enumerate([r for r in reels if r.get("image")][:5]))
-    hero = f"""<div class="hero"><div class="strip" aria-hidden="true">{strip}</div><div class="wrap">
-<h1><em>온오프로드</em><br>하체 전문</h1>
-<p class="lede">남양주 진접에서 PV5·타스만·랭글러·무쏘 리프트업부터 타이어 교체·종합정비까지. 실제로 작업한 <b>{total}건</b>을 내 차로 찾아보세요.</p>
+    findbar = f"""<div class="findbar"><div class="wrap">
+<p class="find-title">작업사례 {total}건, 내 차로 찾아보세요</p>
 {search_form("posts/index.html")}
 {chip_rows(items)}
 </div></div>
-<section id="work" data-search data-home data-prefix=""><div class="wrap">
-<div class="tl-head"><h2>최근 작업</h2><output aria-live="polite">전체 {total}건 · 최신순</output></div>
+<section class="results" hidden aria-label="검색 결과"><div class="wrap">
+<div class="tl-head"><h2 class="vh">검색 결과</h2><output aria-live="polite"></output><button type="button" class="btn clear-btn" hidden>검색 지우기</button></div>
+<ol class="tracks list"></ol>
+<a class="tl-more" href="posts/index.html"><span>결과 전부 보기</span>{ARROW_SVG}</a>
+</div></section>"""
+    hero = f"""<div class="hero"><div class="strip" aria-hidden="true">{strip}</div><div class="wrap">
+<h1><em>온오프로드</em><br>하체 전문</h1>
+<p class="lede">남양주 진접에서 PV5·타스만·랭글러·무쏘 리프트업부터 타이어 교체·종합정비까지. 실제로 작업한 사례 <b>{total}건</b>이 위 검색에 다 들어 있어요.</p>
+</div></div>
+<section id="work"><div class="wrap">
+<div class="tl-head"><h2>최근 작업</h2><span class="muted">새 영상·블로그 글이 매시간 자동으로 들어와요</span></div>
 <ol class="tracks">{track_rows(items[:8], "")}</ol>
 <a class="tl-more" href="posts/index.html"><span>작업사례 {total}건 전부 보기</span>{ARROW_SVG}</a>
 </div></section>"""
@@ -827,7 +890,8 @@ def build_index(cfg: dict, posts: list[dict], blogs: list[dict], reels: list[dic
     mp = (f'<iframe class="map" loading="lazy" title="타이어게러지모터스 위치 지도" src="https://www.google.com/maps?q={esc(mapq)}&output=embed"></iframe>'
           if mapq else "")
 
-    body = f"""<div data-search-root>{hero}</div>
+    body = f"""<div data-search-root data-search data-home data-prefix="">{findbar}</div>
+{hero}
 {sides}
 {reels_html}
 {guides_html}
@@ -862,16 +926,18 @@ def build_post(cfg: dict, p: dict) -> str:
 def build_post_list(cfg: dict, posts: list[dict], blogs: list[dict], reels: list[dict]) -> str:
     items = search_items(cfg, posts, blogs, reels)
     more = blog_buttons(cfg)
-    body = f"""<div class="wrap page" data-search data-prefix="../">
+    body = f"""<div data-search data-prefix="../"><div class="findbar"><div class="wrap">
 <h1>작업사례 검색</h1>
-<p class="sec-sub">작업 영상과 블로그 후기 {len(items)}건을 한곳에 모았어요. 차종이나 작업을 고르시면 맞는 사례만 보여드려요.</p>
+<p class="find-sub">작업 영상과 블로그 후기 {len(items)}건을 한곳에 모았어요. 차종·작업을 고르거나 써 보세요.</p>
 {search_form("index.html")}
 {chip_rows(items)}
-<div class="tl-head" style="margin-top:44px"><h2>결과</h2><output aria-live="polite">전체 {len(items)}건 · 최신순</output></div>
-<ol class="tracks">{track_rows(items[:30], "../")}</ol>
+</div></div>
+<section class="results page-results"><div class="wrap">
+<div class="tl-head"><h2 class="vh">검색 결과</h2><output aria-live="polite">전체 {len(items)}건 · 최신순</output><button type="button" class="btn clear-btn" hidden>검색 지우기</button></div>
+<ol class="tracks list">{track_rows(items[:30], "../")}</ol>
 <button type="button" class="btn more-btn"{'' if len(items) > 30 else ' hidden'}>더 보기</button>
 <div class="navbtns">{more}</div>
-</div>
+</div></section></div>
 <script src="../search.js" defer></script>"""
     return page(cfg, f"작업사례 검색 | {cfg['name']}", f"{cfg['name']} 리프트업·오프로드 타이어·하체·타이어 교체 작업사례 {len(items)}건을 차종과 작업으로 찾아보세요",
                 body, "posts/index.html", "../")

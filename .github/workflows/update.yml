@@ -1,9 +1,9 @@
-# 매일 아침 인스타 새 게시물을 홈페이지에 반영 (컴퓨터 꺼져 있어도 GitHub 서버에서 자동 실행)
+# 인스타·블로그 새 글을 매시간 홈페이지에 반영 (컴퓨터 꺼져 있어도 GitHub 서버에서 자동 실행)
 name: 인스타 → 홈페이지 자동 반영
 
 on:
   schedule:
-    - cron: "0 0,9 * * *"   # 한국시간 오전 9시, 오후 6시
+    - cron: "7 * * * *"     # 매시간 (블로그·인스타 새 글이 1시간 안에 반영)
   workflow_dispatch:         # Actions 화면에서 "Run workflow" 로 바로 실행
   push:
     paths: ["site_config.json", "data/exclude.txt", "build_site.py", "data/reels_meta.json", "data/guides.json"]
