@@ -763,7 +763,7 @@ def build_index(cfg: dict, posts: list[dict], blogs: list[dict], reels: list[dic
     strip = "".join(f'<img src="{esc(r["image"])}" alt="" {"fetchpriority=\"high\"" if i == 0 else "loading=\"lazy\""}>'
                     for i, r in enumerate([r for r in reels if r.get("image")][:5]))
     hero = f"""<div class="hero"><div class="strip" aria-hidden="true">{strip}</div><div class="wrap">
-<h1>마지막에 찾는<br><em>오프로드·하체</em> 전문</h1>
+<h1><em>온오프로드</em><br>하체 전문</h1>
 <p class="lede">남양주 진접에서 PV5·타스만·랭글러·무쏘 리프트업부터 타이어 교체·종합정비까지. 실제로 작업한 <b>{total}건</b>을 내 차로 찾아보세요.</p>
 {search_form("posts/index.html")}
 {chip_rows(items)}
