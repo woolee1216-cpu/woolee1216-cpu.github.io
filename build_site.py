@@ -490,6 +490,9 @@ article .body{white-space:pre-line}
 .findbar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
 .findbar .chips::-webkit-scrollbar{display:none}
 .findbar .chip{flex:none;background:var(--s2)}
+.chip-toggle{flex:none;order:99;border:1px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-size:16px;font-weight:800;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip-toggle:hover{background:rgba(255,106,42,.12)}
+.findbar .chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none}
 .findbar .chip[aria-pressed=true],.page .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .findbar .chip[aria-pressed=true] em{color:var(--on-acc)}
 .findbar .chip-label{padding-top:10px}
@@ -541,8 +544,15 @@ FONT_LINKS = ('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigi
 # 작업사례 검색: 차종·작업 버튼 (글자에 이 말이 있으면 그 버튼으로 찾아짐)
 CARS = [("PV5", r"pv\s?5|피브이"), ("타스만", r"타스만|tasman"), ("랭글러", r"랭글러|wrangler|루비콘"),
         ("글래디에이터", r"글래디에이터|gladiator"), ("무쏘", r"무쏘|musso"), ("렉스턴", r"렉스턴|rexton"),
-        ("콜로라도", r"콜로라도"), ("카니발", r"카니발"), ("싼타페", r"싼타페|산타페"),
-        ("수입차", r"포르쉐|벤츠|bmw|아우디|페라리|마이바흐|g바겐|머스탱|카마로|f150|포드|에스컬레이드|레인지로버|디스커버리")]
+        ("코란도·투리스모", r"코란도|투리스모"), ("토레스", r"토레스"), ("액티언", r"액티언"), ("티볼리", r"티볼리"),
+        ("콜로라도", r"콜로라도"), ("카니발", r"카니발"), ("싼타페", r"싼타페|산타페"), ("쏘렌토", r"쏘렌토|소렌토"),
+        ("모하비", r"모하비"), ("팰리세이드", r"팰리세이드|펠리세이드"), ("스포티지", r"스포티지"), ("투싼", r"투싼"),
+        ("스타리아", r"스타리아"), ("스타렉스", r"스타렉스"), ("캐스퍼", r"캐스퍼"), ("레이", r"(?<![가-힣])레이(?![다더저싱스서])"),
+        ("모닝", r"모닝"), ("카렌스", r"카렌스"), ("포터·봉고", r"포터|봉고"), ("쏘나타", r"쏘나타|소나타"),
+        ("그랜저", r"그랜저"), ("아반떼", r"아반떼"), ("제네시스", r"제네시스|g80|g90|gv70|gv80|eq900"),
+        ("캠핑카", r"캠핑카|카라반"), ("체로키", r"체로키"), ("포드", r"포드|f150|f-150|브롱코|익스플로러"),
+        ("벤츠", r"벤츠|g바겐|마이바흐|amg"), ("BMW", r"bmw"), ("포르쉐", r"포르쉐|파나메라|카이엔"), ("테슬라", r"테슬라"),
+        ("수입차", r"포르쉐|벤츠|bmw|아우디|페라리|마이바흐|g바겐|머스탱|카마로|f150|포드|에스컬레이드|레인지로버|디스커버리|테슬라")]
 JOBS = [("리프트업", r"리프트\s?업|빅풋|바디업|인치업|스프링"), ("오프로드 타이어", r"오프로드|올터레인|머드|ko2|ko3|레이다|at2|(?<![a-z])[am]/?t(?![a-z])|(?<![a-z])rt(?![a-z])"),
         ("오버휀다·구조변경", r"오버\s?휀다|오버\s?펜더|구조\s?변경"), ("하체 정비", r"하체|쇼바|어퍼암|로워암|타이로드|레트럴"),
         ("얼라인먼트", r"얼라인|얼라이"), ("타이어 교체", r"타이어\s?교체|타이어\s?장착|피렐리|미쉐린|한국타이어|금호|넥센|콘티|사일룬"),
@@ -603,14 +613,16 @@ def track_rows(items: list[dict], prefix: str) -> str:
 def chip_rows(items: list[dict]) -> str:
     def row(group: str, defs: list) -> str:
         out = []
-        for name, _ in defs:
-            n = sum(1 for it in items if name in it[group])
-            if n >= 2:
+        counted = [(name, sum(1 for it in items if name in it[group])) for name, _ in defs]
+        if group == "c":
+            counted.sort(key=lambda x: (x[0] == "수입차", -x[1]))  # 많은 순, '수입차' 묶음은 맨 끝
+        for name, n in counted:
+            if n >= (1 if group == "c" else 2):
                 out.append(f'<button type="button" class="chip" data-g="{group}" data-v="{esc(name)}" aria-pressed="false">{esc(name)}<em>{n}</em></button>')
         return "".join(out)
     kinds = "".join(f'<button type="button" class="chip" data-g="k" data-v="{k}" aria-pressed="false">{k}<em>{n}</em></button>'
                     for k, n in ((k, sum(1 for it in items if it["k"] == k)) for k in ("영상", "블로그")) if n)
-    return (f'<div class="chipset"><p class="chip-label" id="lab-c">차종</p><div class="chips" role="group" aria-labelledby="lab-c">{row("c", CARS)}</div>'
+    return (f'<div class="chipset"><p class="chip-label" id="lab-c">차종</p><div class="chips cars" role="group" aria-labelledby="lab-c">{row("c", CARS)}<button type="button" class="chip-toggle" aria-expanded="false">차종 전체</button></div>'
             f'<p class="chip-label" id="lab-j">작업</p><div class="chips" role="group" aria-labelledby="lab-j">{row("j", JOBS)}</div>'
             f'<p class="chip-label" id="lab-k">보기</p><div class="chips" role="group" aria-labelledby="lab-k">{kinds}</div></div>')
 
@@ -654,6 +666,7 @@ chips.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttr
 chips.forEach(function(x){if(x.getAttribute('data-g')===g)x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on?'false':'true');shown=PAGE;render(true)})});
 if(form)form.addEventListener('submit',function(e){if(HOME){e.preventDefault();location.href=P+'posts/index.html'+(params(input.value.trim(),sel())?'?'+params(input.value.trim(),sel()):'')}else{e.preventDefault();input.blur()}});
 if(moreBtn)moreBtn.addEventListener('click',function(){shown+=PAGE;render(false)});
+var tg=root.querySelector('.chip-toggle');if(tg)tg.addEventListener('click',function(){var open=tg.getAttribute('aria-expanded')!=='true';tg.setAttribute('aria-expanded',open);tg.textContent=open?'접기':'차종 전체';tg.parentNode.classList.toggle('wrap',open)});
 if(clr)clr.addEventListener('click',function(){input.value='';chips.forEach(function(x){x.setAttribute('aria-pressed','false')});shown=PAGE;render(true);input.focus()});
 if(!HOME){var u=new URLSearchParams(location.search);if(u.get('q'))input.value=u.get('q');
 ['c','j','k'].forEach(function(g){var v=u.get(g);if(v)chips.forEach(function(b){if(b.getAttribute('data-g')===g&&b.getAttribute('data-v')===v)b.setAttribute('aria-pressed','true')})})}
