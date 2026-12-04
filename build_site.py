@@ -319,6 +319,21 @@ h1,h2{font-weight:800;line-height:1.12}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ic{width:1.15em;height:1.15em;flex:none}
 header.top{position:sticky;top:0;z-index:40;background:rgba(12,14,15,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.calls-row{background:var(--acc);color:var(--on-acc)}
+.calls-row .wrap{display:flex;align-items:center;justify-content:flex-end;gap:4px 26px;min-height:46px}
+.cb-label{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;margin-right:auto}
+.cb{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;padding:9px 2px;font-variant-numeric:tabular-nums}
+.cb small{font-size:14px;font-weight:700;color:#3a2010}
+.cb b{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.cb:hover b{text-decoration:underline}
+@media(max-width:700px){
+ .calls-row .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;min-height:0}
+ .cb-label{display:none}
+ .cb{flex-direction:column;align-items:center;gap:0;padding:7px 2px 8px;border-left:1px solid rgba(17,17,17,.22)}
+ .cb:first-of-type{border-left:0}
+ .cb small{font-size:12px}
+ .cb b{font-size:clamp(12.5px,3.6vw,15px)}
+}
 header.top .wrap{display:flex;align-items:center;gap:22px;min-height:76px}
 .logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
 .logo b{font-weight:900;font-size:23px;letter-spacing:-.035em}
@@ -632,7 +647,8 @@ def page(cfg: dict, title: str, desc: str, body: str, path: str, prefix: str = "
     canon = f'<link rel="canonical" href="{esc(abs_url(cfg, path))}">' if filled(cfg.get("site_url")) else ""
     og = abs_url(cfg, og_img)
     ph = main_phone(cfg)
-    call = f'<a class="callpill top" href="tel:{esc(ph)}" aria-label="전화 상담 {esc(ph)}">{PHONE_SVG}<span>전화 상담 <span class="num">{esc(ph)}</span></span></a>' if ph else ""
+    nums = "".join(f'<a class="cb" href="tel:{esc(p)}"><small>{esc(n or "전화")}</small><b>{esc(p)}</b></a>' for n, p in shown_phones(cfg))
+    calls = (f'<div class="calls-row"><div class="wrap"><span class="cb-label">{PHONE_SVG}전화 상담</span>{nums}</div></div>' if nums else "")
     return f"""<!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -649,8 +665,8 @@ def page(cfg: dict, title: str, desc: str, body: str, path: str, prefix: str = "
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style>{analytics(cfg)}
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="{prefix}index.html"><b>{esc(cfg['name'])}</b><small>TIRE GARAGE MOTORS · 2011</small></a>
-<nav class="main" aria-label="주 메뉴"><a href="{prefix}posts/index.html">작업사례 검색</a><a href="{prefix}reels/index.html">작업 영상</a><a href="{prefix}guide/index.html">자주 묻는 질문</a><a href="{prefix}index.html#contact">오시는 길</a></nav>{call}</div></header>
+<header class="top">{calls}<div class="wrap"><a class="logo" href="{prefix}index.html"><b>{esc(cfg['name'])}</b><small>TIRE GARAGE MOTORS · 2011</small></a>
+<nav class="main" aria-label="주 메뉴"><a href="{prefix}posts/index.html">작업사례 검색</a><a href="{prefix}reels/index.html">작업 영상</a><a href="{prefix}guide/index.html">자주 묻는 질문</a><a href="{prefix}index.html#contact">오시는 길</a></nav></div></header>
 <main>{body}</main>
 {footer(cfg)}
 {MODAL}
