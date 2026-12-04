@@ -27,6 +27,21 @@ h1,h2{font-weight:800;line-height:1.12}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ic{width:1.15em;height:1.15em;flex:none}
 header.top{position:sticky;top:0;z-index:40;background:rgba(12,14,15,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.calls-row{background:var(--acc);color:var(--on-acc)}
+.calls-row .wrap{display:flex;align-items:center;justify-content:flex-end;gap:4px 26px;min-height:46px}
+.cb-label{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;margin-right:auto}
+.cb{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;padding:9px 2px;font-variant-numeric:tabular-nums}
+.cb small{font-size:14px;font-weight:700;color:#3a2010}
+.cb b{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.cb:hover b{text-decoration:underline}
+@media(max-width:700px){
+ .calls-row .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;min-height:0}
+ .cb-label{display:none}
+ .cb{flex-direction:column;align-items:center;gap:0;padding:7px 2px 8px;border-left:1px solid rgba(17,17,17,.22)}
+ .cb:first-of-type{border-left:0}
+ .cb small{font-size:12px}
+ .cb b{font-size:clamp(12.5px,3.6vw,15px)}
+}
 header.top .wrap{display:flex;align-items:center;gap:22px;min-height:76px}
 .logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
 .logo b{font-weight:900;font-size:23px;letter-spacing:-.035em}
@@ -177,8 +192,8 @@ article .body{white-space:pre-line}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="../index.html"><b>타이어게러지모터스</b><small>TIRE GARAGE MOTORS · 2011</small></a>
-<nav class="main" aria-label="주 메뉴"><a href="../posts/index.html">작업사례 검색</a><a href="../reels/index.html">작업 영상</a><a href="../guide/index.html">자주 묻는 질문</a><a href="../index.html#contact">오시는 길</a></nav><a class="callpill top" href="tel:010-7745-6789" aria-label="전화 상담 010-7745-6789"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.7 3.6h2.6l1.4 4.1-1.9 1.5a12.5 12.5 0 0 0 6 6l1.5-1.9 4.1 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.7 5.8a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>전화 상담 <span class="num">010-7745-6789</span></span></a></div></header>
+<header class="top"><div class="calls-row"><div class="wrap"><span class="cb-label"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.7 3.6h2.6l1.4 4.1-1.9 1.5a12.5 12.5 0 0 0 6 6l1.5-1.9 4.1 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.7 5.8a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>전화 상담</span><a class="cb" href="tel:010-7745-6789"><small>대표</small><b>010-7745-6789</b></a><a class="cb" href="tel:010-8914-4900"><small>문의 1</small><b>010-8914-4900</b></a><a class="cb" href="tel:010-8673-1612"><small>문의 2</small><b>010-8673-1612</b></a></div></div><div class="wrap"><a class="logo" href="../index.html"><b>타이어게러지모터스</b><small>TIRE GARAGE MOTORS · 2011</small></a>
+<nav class="main" aria-label="주 메뉴"><a href="../posts/index.html">작업사례 검색</a><a href="../reels/index.html">작업 영상</a><a href="../guide/index.html">자주 묻는 질문</a><a href="../index.html#contact">오시는 길</a></nav></div></header>
 <main><div class="wrap page"><article class="guide">
 <p class="muted"><a href="index.html">자주 묻는 질문</a> · 마지막 수정 2026-11-28 · 타이어게러지모터스 (남양주 진접, 2011년부터 튜닝·정비)</p>
 <h1>G4 렉스턴·렉스턴 스포츠 뒤 처짐, 어떻게 잡나요?</h1>
