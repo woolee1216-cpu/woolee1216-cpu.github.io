@@ -198,6 +198,9 @@ article .body{white-space:pre-line}
 .findbar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
 .findbar .chips::-webkit-scrollbar{display:none}
 .findbar .chip{flex:none;background:var(--s2)}
+.chip-toggle{flex:none;order:99;border:1px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-size:16px;font-weight:800;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip-toggle:hover{background:rgba(255,106,42,.12)}
+.findbar .chips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none}
 .findbar .chip[aria-pressed=true],.page .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .findbar .chip[aria-pressed=true] em{color:var(--on-acc)}
 .findbar .chip-label{padding-top:10px}

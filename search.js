@@ -31,6 +31,7 @@ chips.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttr
 chips.forEach(function(x){if(x.getAttribute('data-g')===g)x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on?'false':'true');shown=PAGE;render(true)})});
 if(form)form.addEventListener('submit',function(e){if(HOME){e.preventDefault();location.href=P+'posts/index.html'+(params(input.value.trim(),sel())?'?'+params(input.value.trim(),sel()):'')}else{e.preventDefault();input.blur()}});
 if(moreBtn)moreBtn.addEventListener('click',function(){shown+=PAGE;render(false)});
+var tg=root.querySelector('.chip-toggle');if(tg)tg.addEventListener('click',function(){var open=tg.getAttribute('aria-expanded')!=='true';tg.setAttribute('aria-expanded',open);tg.textContent=open?'접기':'차종 전체';tg.parentNode.classList.toggle('wrap',open)});
 if(clr)clr.addEventListener('click',function(){input.value='';chips.forEach(function(x){x.setAttribute('aria-pressed','false')});shown=PAGE;render(true);input.focus()});
 if(!HOME){var u=new URLSearchParams(location.search);if(u.get('q'))input.value=u.get('q');
 ['c','j','k'].forEach(function(g){var v=u.get(g);if(v)chips.forEach(function(b){if(b.getAttribute('data-g')===g&&b.getAttribute('data-v')===v)b.setAttribute('aria-pressed','true')})})}
