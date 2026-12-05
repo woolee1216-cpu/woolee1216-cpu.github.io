@@ -745,7 +745,8 @@ def page(cfg: dict, title: str, desc: str, body: str, path: str, prefix: str = "
 
 def footer(cfg: dict) -> str:
     names = {"instagram": "인스타그램", "facebook": "페이스북", "naver_place": "네이버 플레이스",
-             "naver_review": "네이버 리뷰", "google_review": "구글 리뷰 쓰기", "naver_blog": "네이버 블로그", "google_maps": "구글 지도", "youtube": "유튜브"}
+             "naver_review": "네이버 리뷰", "google_review": "구글 리뷰 쓰기", "naver_blog": "네이버 블로그", "google_maps": "구글 지도", "youtube": "유튜브",
+             "tiktok": "틱톡", "threads": "스레드", "kakao_channel": "카카오톡 채널"}
     links = " ".join(f'<a href="{esc(u)}" rel="noopener" target="_blank">{names.get(k, k)}</a>'
                      for k, u in cfg.get("links", {}).items() if filled(u))
     addr = esc(cfg["address"]) if filled(cfg.get("address")) else ""
@@ -1040,7 +1041,19 @@ def build_llms(cfg: dict, guides: list[dict], reels: list[dict]) -> str:
     nl = chr(10)
     svc = nl.join(f"- {s['title']}: {s['text']}" for s in cfg.get("services", []))
     gl = nl.join(f"- [{g['title']}]({abs_url(cfg, 'guide/' + g['slug'] + '.html')}): {g['answer']}" for g in guides)
-    rl = nl.join(f"- {r['title']}" for r in reels if r.get("title"))[:6000]
+    def is_drama(r):
+        d = r.get("desc", "")
+        return "여사장" in d or "드라마" in d or "AI 생성" in d
+    seen = set(); work = []
+    for r in reels:
+        t = r.get("title")
+        if t and not is_drama(r) and t not in seen:
+            seen.add(t); work.append(f"- {t}")
+    rl = nl.join(work)[:6000]
+    ch_names = {"instagram": "인스타그램", "youtube": "유튜브", "tiktok": "틱톡", "threads": "스레드",
+                "facebook": "페이스북", "kakao_channel": "카카오톡 채널", "naver_place": "네이버 플레이스",
+                "naver_blog": "네이버 블로그", "google_maps": "구글 지도"}
+    chl = nl.join(f"- {ch_names[k]}: {u}" for k, u in cfg.get("links", {}).items() if k in ch_names and filled(u))
     return f"""# {cfg['name']} ({cfg.get('name_en', '')})
 
 > {cfg['description']}
@@ -1057,13 +1070,18 @@ def build_llms(cfg: dict, guides: list[dict], reels: list[dict]) -> str:
 ## 자주 묻는 질문
 {gl}
 
+## 공식 채널 (모두 같은 가게)
+{chl}
+
 ## 페이지
 - [작업사례]({abs_url(cfg, 'posts/index.html')}): 블로그 작업 후기 모음
 - [릴스 · 작업 영상]({abs_url(cfg, 'reels/index.html')}): 영상마다 차종·작업 설명
 - [자주 묻는 질문]({abs_url(cfg, 'guide/index.html')})
 
-## 최근 작업 영상 제목
+## 최근 작업 영상 제목 (실제 작업)
 {rl}
+
+참고: 채널에 올라가는 '타이어 가게 여사장' 숏드라마는 AI로 만든 창작 영상이며 실제 인물·사건이 아닙니다. 가게 정보와 작업 내용은 위 내용을 기준으로 봐 주세요.
 """
 
 
@@ -1132,7 +1150,10 @@ def main() -> int:
     (ROOT / "llms.txt").write_text(build_llms(cfg, guides, reels), encoding="utf-8")
 
     sm = build_sitemap(cfg, ordered)
-    robots = "User-agent: *\nAllow: /\n"
+    robots = "User-agent: *\nAllow: /\n\n"
+    for bot in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+                "PerplexityBot", "Google-Extended", "Bingbot", "Yeti", "Daumoa"):
+        robots += f"User-agent: {bot}\nAllow: /\n\n"
     if sm:
         (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
         robots += f"Sitemap: {abs_url(cfg, 'sitemap.xml')}\n"
