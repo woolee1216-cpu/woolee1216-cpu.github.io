@@ -115,5 +115,7 @@
     "010-8914-4900",
     "010-8431-7212",
     "010-2113-8734"
-  ]
+  ],
+  "_검색엔진등록_설명": "naver_site_verification=네이버 서치어드바이저 HTML 태그의 content 값, bing_site_verification=빙 msvalidate.01 값, daum_webmaster=다음 웹마스터도구가 주는 '#DaumWebMasterTool:...' 줄 전체",
+  "daum_webmaster": ""
 }

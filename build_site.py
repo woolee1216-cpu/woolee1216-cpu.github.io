@@ -1157,6 +1157,10 @@ def main() -> int:
     if sm:
         (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
         robots += f"Sitemap: {abs_url(cfg, 'sitemap.xml')}\n"
+    if filled(cfg.get("daum_webmaster")):  # 다음 웹마스터도구가 주는 확인 줄 (#DaumWebMasterTool:...)
+        robots += "
+" + cfg["daum_webmaster"].strip() + "
+"
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     if filled(cfg.get("site_url")):
         (ROOT / "rss.xml").write_text(build_rss(cfg, ordered), encoding="utf-8")
