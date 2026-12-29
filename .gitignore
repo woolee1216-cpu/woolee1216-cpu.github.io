@@ -1,0 +1,7 @@
+# 인스타 게시용 임시 영상 — 홈페이지에서 쓰지 않음 (build_site.py·페이지 어디서도 참조 없음)
+ig_tmp/
+
+# OS 잡파일
+.DS_Store
+Thumbs.db
+desktop.ini
